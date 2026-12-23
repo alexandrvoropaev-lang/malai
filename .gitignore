@@ -1,0 +1,17 @@
+@"
+node_modules/
+vendor/
+.env
+.env.*
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+/cache/
+/tmp/
+uploads/
+*.sql
+*.zip
+*.rar
+"@ | Out-File -Encoding utf8 .gitignore

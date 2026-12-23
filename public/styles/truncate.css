@@ -1,0 +1,107 @@
+/* === Контейнеры обрезки === */
+.truncate-mobile,
+.truncate-tablet,
+.truncate-desktop {
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    position: relative;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+/* При разворачивании – маска отключается */
+.truncate-mobile.expanded,
+.truncate-tablet.expanded,
+.truncate-desktop.expanded {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+}
+
+/* === Кнопка (теперь как ссылка) === */
+.truncate-toggle {
+    /* Сбрасываем всё, что делало её кнопкой */
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    max-width: none !important;
+    font-weight: inherit;       /* наследуем от родителя */
+    font-size: inherit;         /* наследуем */
+    font-family: inherit;
+    line-height: inherit;
+   color: var(--white);            /* цвет ссылки (можно свой) */
+    text-decoration: none;
+    cursor: pointer;           /* рука для стандартного курсора */
+
+    /* Новые стили как у .btnCTA a */
+    position: relative;
+    letter-spacing: 0.2vw;
+    text-transform: uppercase;
+
+    /* Отступ сверху, чтобы отделить от текста */
+    margin-top: 20px;
+    display: inline-block;     /* чтобы margin работал */
+}
+
+/* При наведении – подчёркивание или другой цвет */
+.truncate-toggle:hover {
+    color: #f4e9e9;
+    text-decoration: none;
+    letter-spacing: 0.22vw;
+}
+
+/* Когда контейнер развёрнут – уменьшаем отступ сверху, чтобы кнопка была ближе к тексту */
+.truncate-mobile.expanded + .truncate-toggle,
+.truncate-tablet.expanded + .truncate-toggle,
+.truncate-desktop.expanded + .truncate-toggle {
+    margin-top: 8px; /* или 5px – на ваш вкус */
+}
+
+/* По умолчанию все не свёрнуты */
+.truncate-mobile,
+.truncate-tablet,
+.truncate-desktop {
+    max-height: none;
+}
+
+/* === Мобильные (≤767px) — маска только у .truncate-mobile === */
+@media (max-width: 767px) {
+    .truncate-mobile {
+        max-height: 200px;
+        mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+    }
+    .truncate-tablet,
+    .truncate-desktop {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+
+/* === Планшеты (768–1024px) — маска только у .truncate-tablet === */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .truncate-tablet {
+        max-height: 200px;
+        mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+    }
+    .truncate-mobile,
+    .truncate-desktop {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+
+/* === Десктопы (≥1025px) — маска только у .truncate-desktop === */
+@media (min-width: 1025px) {
+    .truncate-desktop {
+        max-height: 200px;
+        mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+    }
+    .truncate-mobile,
+    .truncate-tablet {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}

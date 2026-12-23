@@ -1,0 +1,10 @@
+<svg id="Слой_1" viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <metadata>
+        <sfw xmlns="&amp;ns_sfw;">
+            <slices />
+            <slicesourcebounds width="484" height="484" bottomleftorigin="true" />
+        </sfw>
+    </metadata>
+    <circle fill="var(--color14, #fc0)" class="st0" cx="256.5" cy="256.5" r="242" />
+    <path d="M177.5 124.3v262l227.5-131z" />
+</svg>

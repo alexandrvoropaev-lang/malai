@@ -1,0 +1,66 @@
+AddDefaultCharset UTF-8
+
+Options -Indexes
+DirectorySlash Off
+
+RewriteEngine On
+
+
+# 2. ТОЛЬКО ПОСЛЕ - остальное
+RewriteCond %{REQUEST_FILENAME} index.php
+RewriteCond %{QUERY_STRING} ^utm_source=.*&utm_medium=.*$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/? [R=301,L]
+
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteCond %{REQUEST_FILENAME} !-s
+RewriteRule (.*) /rewrite-strtolower.php?rewrite-strtolower-url=$1 [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\..+$
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule (.*) https://laser.xn--80aaokakccdecijs2f.xn--p1ai/$1/ [R=301,L]
+
+
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.(php|html|htm)\ HTTP/ 
+RewriteRule ^(.*)index\.(php|html|htm)$ https://laser.xn--80aaokakccdecijs2f.xn--p1ai/$1 [R=301,L]
+
+RewriteCond %{REQUEST_URI} /index.php
+RewriteRule ^(.*)$ https://laser.xn--80aaokakccdecijs2f.xn--p1ai/ [R=301,L]
+
+RewriteRule (.+)\.html?$ https://laser.xn--80aaokakccdecijs2f.xn--p1ai/$1/ [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.(.*)$
+RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+#Https redirect with www
+#RewriteCond %{HTTP_HOST} ^www\.(.*) [NC]
+#RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+#RewriteCond %{HTTPS} off
+#RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+#Https redirect without www
+#RewriteCond %{HTTP_HOST} !^www\.(.*) [NC]
+#RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+#RewriteCond %{HTTPS} off
+#RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# The following rule tells Apache that if the requested filename
+# exists, simply serve it.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -l
+RewriteRule ^.*$ - [NC,L]
+
+RewriteCond %{THE_REQUEST} //
+   # Проверяем, повторяется ли слеш (//) более двух раз.
+RewriteCond %{QUERY_STRING} !http(s|)://
+  # Убедимся что это не урл в  GET
+RewriteRule .* /$0 [R=301,L]
+   # Исключаем все лишние слеши.
+   
+
+
+RewriteCond %{REQUEST_URI}::$1 ^(/.+)(.+)::\2$
+RewriteRule ^(.*) - [E=BASE:%1]
+RewriteRule ^(.*)$ %{ENV:BASE}_system42.php [NC,L]
+
+
